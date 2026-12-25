@@ -294,7 +294,7 @@ else:
 # =====================================================================
 # --- 3B. SCRAPING DE POCKET TACTICS (MONOPOLY GO) ---
 # =====================================================================
-url_pockettactics = "https://www.pockettactics.com/free-monopoly-go-dice"
+url_pockettactics = "https://pockettactics.com"
 nb_pt_ajoutes = 0
 
 try:
@@ -310,9 +310,12 @@ if status_code == 200:
     soup = BeautifulSoup(html_text, "html.parser")
     zone_article = soup.find("article") or soup.find("main") or soup
 
-    for element in zone_article.find_all(["p", "h2", "h3", "li"]):
+    for element in zone_article.find_all(["p", "h2", "h3", "h4", "li"]):
         text = re.sub(r"\s+", " ", element.get_text(" ", strip=True))
-        if "expired links" in text.lower() and element.name != "li":
+        text_clean = text.lower().strip(" :.-")
+
+        # Arrêt uniquement sur le vrai titre "Expired links:" (pas la phrase d'intro)
+        if element.name != "li" and text_clean.startswith("expired links") and len(text_clean) < 25:
             break
 
         if element.name != "li":
