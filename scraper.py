@@ -353,6 +353,8 @@ else:
 # =====================================================================
 # --- 3C. SCRAPING DE GAMEWAVE ---
 # =====================================================================
+nb_gw_ajoutes = 0
+
 try:
     response = scraper.get(url_gamewave, timeout=15)
     status_code = response.status_code
@@ -364,36 +366,43 @@ except Exception as e:
 
 if status_code == 200:
     soup = BeautifulSoup(html_text, "html.parser")
-
     table = soup.find("table")
-    if table:
-        rows = table.find_all("tr")[1:]  # On ignore l'en-tête (Date et heure | Dés gratuits | Lien quotidien)
+
+    if not table:
+        print(f"[Gamewave] Aucun tableau HTML trouvé sur {response.url}.")
+    else:
+        rows = table.find_all("tr")[1:]
         for row in rows:
             cols = row.find_all("td")
-            if len(cols) >= 3:
-                date_heure_text = cols[0].get_text().strip()
-                recompense_text = cols[1].get_text().strip()
-                link_tag = cols[2].find("a", href=True)
+            if len(cols) < 3:
+                continue
 
-                if link_tag:
-                    href = link_tag["href"].strip()
+            date_heure_text = cols[0].get_text(" ", strip=True)
+            recompense_text = cols[1].get_text(" ", strip=True)
+            link_tag = cols[2].find("a", href=True)
+            if not link_tag:
+                continue
 
-                    match = re.search(r"(\d{2}/\d{2}/\d{4})\s+à\s+(\d{2}:\d{2})", date_heure_text)
-                    if match:
-                        current_date_str = match.group(1)
-                        heure_str = match.group(2)
-                    else:
-                        current_date_str = date_aujourdhui_str
-                        heure_str = "00:00"
+            href = link_tag["href"].strip()
+            match_dt = re.search(r"(\d{2}/\d{2}/\d{4})(?:\s+à\s+(\d{2}:\d{2}))?", date_heure_text)
+            if match_dt:
+                current_date_str = match_dt.group(1)
+                heure_str = match_dt.group(2) or "00:00"
+            else:
+                current_date_str = date_aujourdhui_str
+                heure_str = "00:00"
 
-                    try:
-                        date_section = datetime.strptime(current_date_str, "%d/%m/%Y")
-                        if date_section < limite_conservation:
-                            continue
-                    except Exception:
-                        pass
+            try:
+                date_section = datetime.strptime(current_date_str, "%d/%m/%Y")
+                if date_section < limite_conservation:
+                    continue
+            except Exception:
+                pass
 
-                    enregistrer_lien("gamewave", href, current_date_str, heure_str, recompense_text, scraper)
+            enregistrer_lien("gamewave", href, current_date_str, heure_str, recompense_text, scraper)
+            nb_gw_ajoutes += 1
+
+        print(f"[Gamewave] {nb_gw_ajoutes} lien(s) actif(s) repéré(s).")
 else:
     print(f"[Erreur] Échec de la communication réseau avec Gamewave (Code {status_code}).")
 
