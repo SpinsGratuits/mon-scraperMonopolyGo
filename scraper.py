@@ -294,7 +294,7 @@ else:
 # =====================================================================
 # --- 3B. SCRAPING DE POCKET TACTICS (MONOPOLY GO) ---
 # =====================================================================
-url_pockettactics = "https://pockettactics.com"
+url_pockettactics = "https://www.pockettactics.com/free-monopoly-go-dice"
 nb_pt_ajoutes = 0
 
 try:
