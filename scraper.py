@@ -294,6 +294,9 @@ else:
 # =====================================================================
 # --- 3B. SCRAPING DE POCKET TACTICS (MONOPOLY GO) ---
 # =====================================================================
+url_pockettactics = "https://www.pockettactics.com/free-monopoly-go-dice"
+nb_pt_ajoutes = 0
+
 try:
     response = scraper.get(url_pockettactics, timeout=15)
     status_code = response.status_code
@@ -305,20 +308,24 @@ except Exception as e:
 
 if status_code == 200:
     soup = BeautifulSoup(html_text, "html.parser")
-    dans_section_active = False
+    zone_article = soup.find("article") or soup.find("main") or soup
 
-    for element in soup.find_all(["p", "h2", "h3", "strong", "li"]):
-        text = element.get_text(" ", strip=True)
-        text_lower = text.lower()
-
-        if "here are all the new free monopoly go dice links" in text_lower:
-            dans_section_active = True
-            continue
-
-        if dans_section_active and "expired links" in text_lower:
+    for element in zone_article.find_all(["p", "h2", "h3", "li"]):
+        text = re.sub(r"\s+", " ", element.get_text(" ", strip=True))
+        if "expired links" in text.lower() and element.name != "li":
             break
 
-        if not dans_section_active or element.name != "li":
+        if element.name != "li":
+            continue
+
+        liens_trouves = [
+            a["href"].strip()
+            for a in element.find_all("a", href=True)
+            if not a["href"].strip().startswith("/")
+            and not any(p in a["href"].lower() for p in DOMAINES_EXCLUS)
+            and any(key in a["href"].lower() for key in KEYWORDS_REWARD)
+        ]
+        if not liens_trouves:
             continue
 
         current_date_str, type_recompense, est_plage_active = extraire_infos_pockettactics(text)
@@ -331,13 +338,11 @@ if status_code == 200:
             except Exception:
                 pass
 
-        for link in element.find_all("a", href=True):
-            href = link["href"].strip()
-            if href.startswith("/") or any(p in href.lower() for p in DOMAINES_EXCLUS):
-                continue
+        for href in liens_trouves:
+            enregistrer_lien("pockettactics", href, current_date_str, heure_actuelle_str, type_recompense, scraper)
+            nb_pt_ajoutes += 1
 
-            if any(key in href.lower() for key in KEYWORDS_REWARD):
-                enregistrer_lien("pockettactics", href, current_date_str, heure_actuelle_str, type_recompense, scraper)
+    print(f"[Pocket Tactics] {nb_pt_ajoutes} lien(s) actif(s) repéré(s).")
 else:
     print(f"[Erreur] Échec de la communication réseau avec Pocket Tactics (Code {status_code}).")
 
