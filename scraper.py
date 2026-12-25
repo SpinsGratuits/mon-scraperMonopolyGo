@@ -9,10 +9,10 @@ import firebase_admin
 from firebase_admin import credentials, firestore
 
 # --- 1. CONFIGURATION ---
-url_mosttechs = "https://mosttechs.com"
+url_mosttechs = "https://mosttechs.com/monopoly-go-free-dice/"
 url_pockettactics = "https://www.pockettactics.com/free-monopoly-go-dice"
 url_gamewave = "https://gamewave.fr/monopoly-go/monopoly-go-liens-des-lancers-de-de-et-d-argent-gratuits/"
-filename = "https://mosttechs.com/monopoly-go-free-dice/"
+filename = "scrapmonopolygo.json"
 
 mois_en_to_num = {
     "january": "01", "jan": "01", "januray": "01",
