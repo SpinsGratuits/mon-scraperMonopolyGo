@@ -10,6 +10,16 @@
         "badge": ""
     },
     {
+        "source": "pockettactics",
+        "date_scraping": "26/12/2026 @ 23:02",
+        "date_scraping1": "26/12/2026 @ 23:02",
+        "date": "26/12/2026",
+        "heure": "23:02",
+        "recompense": "25 free dice",
+        "lienurl": "https://mply.io/o9vv-l1zXwo",
+        "badge": "NEW"
+    },
+    {
         "source": "mosttechs",
         "date_scraping": "25/12/2026 @ 17:02",
         "date_scraping1": "25/12/2026 @ 17:02",
@@ -50,16 +60,6 @@
         "badge": ""
     },
     {
-        "source": "pockettactics",
-        "date_scraping": "24/12/2026 @ 19:44",
-        "date_scraping1": "24/12/2026 @ 19:44",
-        "date": "24/12/2026",
-        "heure": "19:44",
-        "recompense": "25 free dice",
-        "lienurl": "https://mply.io/w8XJ7OWCTfU",
-        "badge": ""
-    },
-    {
         "source": "mosttechs",
         "date_scraping": "23/12/2026 @ 17:02",
         "date_scraping1": "23/12/2026 @ 17:02",
@@ -71,20 +71,10 @@
     },
     {
         "source": "pockettactics",
-        "date_scraping": "23/12/2026 @ 19:44",
-        "date_scraping1": "23/12/2026 @ 19:44",
-        "date": "23/12/2026",
-        "heure": "19:44",
-        "recompense": "25 free dice",
-        "lienurl": "https://mply.io/K9oighnDAHU",
-        "badge": ""
-    },
-    {
-        "source": "pockettactics",
-        "date_scraping": "07/10/2026 @ 22:02",
-        "date_scraping1": "07/10/2026 @ 22:02",
+        "date_scraping": "07/10/2026 @ 23:02",
+        "date_scraping1": "07/10/2026 @ 23:02",
         "date": "07/10/2026",
-        "heure": "22:02",
+        "heure": "23:02",
         "recompense": "McDonald's Fry Guard shield",
         "lienurl": "https://mply.io/eqQcaP1kbUU",
         "badge": ""
