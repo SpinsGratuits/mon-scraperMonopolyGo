@@ -14,6 +14,7 @@ url_pockettactics = "https://www.pockettactics.com/free-monopoly-go-dice"
 url_gamewave = "https://gamewave.fr/monopoly-go/monopoly-go-liens-des-lancers-de-de-et-d-argent-gratuits/"
 filename = "scrapmonopolygo.json"
 
+
 mois_en_to_num = {
     "january": "01", "jan": "01", "januray": "01",
     "february": "02", "feb": "02",
@@ -324,7 +325,7 @@ if status_code == 200:
         if not liens_trouves:
             continue
 
-                current_date_str, type_recompense, est_plage_active = extraire_infos_pockettactics(text)
+        current_date_str, type_recompense, est_plage_active = extraire_infos_pockettactics(text)
 
         if est_plage_active:
             continue
@@ -406,6 +407,7 @@ else:
 if not json_data and anciens_liens:
     json_data = list(anciens_liens.values())
 
+
 def est_recent(item):
     try:
         dt_scraping = datetime.strptime(item.get("date_scraping", ""), "%d/%m/%Y @ %H:%M")
@@ -413,7 +415,9 @@ def est_recent(item):
     except Exception:
         return True
 
+
 json_data = [item for item in json_data if est_recent(item)]
+
 
 def extraire_cle_parution(item):
     try:
@@ -429,13 +433,13 @@ def extraire_cle_parution(item):
         ts_parution = 0
     return (ts_scraping, ts_parution)
 
+
 json_data.sort(key=extraire_cle_parution, reverse=True)
 
 with open(filename, mode="w", encoding="utf-8") as json_file:
     json.dump(json_data, json_file, indent=4, ensure_ascii=False)
 
 print(f"[Terminé] Fichier Monopoly GO {filename} mis à jour ({len(json_data)} liens valides).")
-
 
 # --- 6. PUSH FIREBASE ---
 if nouveaux_liens_detectes > 0:
