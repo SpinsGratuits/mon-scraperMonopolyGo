@@ -1,5 +1,15 @@
 [
     {
+        "source": "pockettactics",
+        "date_scraping": "28/12/2026 @ 20:35",
+        "date_scraping1": "28/12/2026 @ 20:35",
+        "date": "28/12/2026",
+        "heure": "20:35",
+        "recompense": "67 free dice",
+        "lienurl": "https://mply.io/1ix4SPNWXdI",
+        "badge": "NEW"
+    },
+    {
         "source": "mosttechs",
         "date_scraping": "27/12/2026 @ 20:24",
         "date_scraping1": "27/12/2026 @ 20:24",
@@ -27,6 +37,16 @@
         "heure": "23:02",
         "recompense": "25 free dice",
         "lienurl": "https://mply.io/o9vv-l1zXwo",
+        "badge": ""
+    },
+    {
+        "source": "mosttechs",
+        "date_scraping": "26/12/2026 @ 20:35",
+        "date_scraping1": "26/12/2026 @ 20:35",
+        "date": "26/12/2026",
+        "heure": "20:35",
+        "recompense": "50 dice",
+        "lienurl": "https://mply.io/Nx_axc1qGBs",
         "badge": ""
     },
     {
