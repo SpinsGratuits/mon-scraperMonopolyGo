@@ -1,16 +1,6 @@
 [
     {
         "source": "mosttechs",
-        "date_scraping": "22/12/2026 @ 19:29",
-        "date_scraping1": "22/12/2026 @ 19:29",
-        "date": "27/12/2026",
-        "heure": "19:29",
-        "recompense": "50 dice",
-        "lienurl": "https://mply.io/jPlSkZIedus",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
         "date_scraping": "27/12/2026 @ 16:02",
         "date_scraping1": "27/12/2026 @ 16:02",
         "date": "27/12/2026",
@@ -67,16 +57,6 @@
         "heure": "15:02",
         "recompense": "25 dice",
         "lienurl": "https://2tdd.adj.st/reward-link/Discord_23dez_23094394?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": ""
-    },
-    {
-        "source": "pockettactics",
-        "date_scraping": "07/10/2026 @ 19:02",
-        "date_scraping1": "07/10/2026 @ 19:02",
-        "date": "07/10/2026",
-        "heure": "19:02",
-        "recompense": "McDonald's Fry Guard shield",
-        "lienurl": "https://mply.io/eqQcaP1kbUU",
         "badge": ""
     }
 ]
