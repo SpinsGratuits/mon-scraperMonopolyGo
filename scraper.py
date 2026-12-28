@@ -324,15 +324,17 @@ if status_code == 200:
         if not liens_trouves:
             continue
 
-        current_date_str, type_recompense, est_plage_active = extraire_infos_pockettactics(text)
+                current_date_str, type_recompense, est_plage_active = extraire_infos_pockettactics(text)
 
-        if not est_plage_active:
-            try:
-                date_section = datetime.strptime(current_date_str, "%d/%m/%Y")
-                if date_section < limite_conservation:
-                    continue
-            except Exception:
-                pass
+        if est_plage_active:
+            continue
+
+        try:
+            date_section = datetime.strptime(current_date_str, "%d/%m/%Y")
+            if date_section < limite_conservation:
+                continue
+        except Exception:
+            pass
 
         for href in liens_trouves:
             enregistrer_lien("pockettactics", href, current_date_str, heure_actuelle_str, type_recompense, scraper)
@@ -404,20 +406,28 @@ else:
 if not json_data and anciens_liens:
     json_data = list(anciens_liens.values())
 
+def est_recent(item):
+    try:
+        dt_scraping = datetime.strptime(item.get("date_scraping", ""), "%d/%m/%Y @ %H:%M")
+        return dt_scraping >= limite_conservation
+    except Exception:
+        return True
+
+json_data = [item for item in json_data if est_recent(item)]
 
 def extraire_cle_parution(item):
-    date_part = item.get("date", "")
-    heure_part = item.get("heure", "00:00")
-    try:
-        ts_parution = datetime.strptime(f"{date_part} {heure_part}", "%d/%m/%Y %H:%M").timestamp()
-    except Exception:
-        ts_parution = 0
     try:
         ts_scraping = datetime.strptime(item.get("date_scraping", ""), "%d/%m/%Y @ %H:%M").timestamp()
     except Exception:
         ts_scraping = 0
-    return (ts_parution, ts_scraping)
-
+    try:
+        ts_parution = datetime.strptime(
+            f"{item.get('date', '')} {item.get('heure', '00:00')}",
+            "%d/%m/%Y %H:%M",
+        ).timestamp()
+    except Exception:
+        ts_parution = 0
+    return (ts_scraping, ts_parution)
 
 json_data.sort(key=extraire_cle_parution, reverse=True)
 
@@ -425,6 +435,7 @@ with open(filename, mode="w", encoding="utf-8") as json_file:
     json.dump(json_data, json_file, indent=4, ensure_ascii=False)
 
 print(f"[Terminé] Fichier Monopoly GO {filename} mis à jour ({len(json_data)} liens valides).")
+
 
 # --- 6. PUSH FIREBASE ---
 if nouveaux_liens_detectes > 0:
