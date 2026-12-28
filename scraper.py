@@ -87,15 +87,17 @@ def resoudre_url_finale(url, scraper_client=None):
 
 
 def normaliser_url(url, scraper_client=None):
-    """Clé unique par récompense, insensible aux paramètres utm/adjust_* et aux redirections."""
-    cible = resoudre_url_finale(url, scraper_client)
-    parts = urlsplit(cible.strip())
-    path = parts.path.rstrip("/")
+    """Clé unique par récompense : reward-link:<id> si résolu, sinon l'URL d'origine nettoyée."""
+    url_propre = url.strip()
+    cible = resoudre_url_finale(url_propre, scraper_client)
 
-    match_reward = re.search(r"/reward-link/([^/?#]+)", path, re.IGNORECASE)
+    parts_cible = urlsplit(cible.strip())
+    match_reward = re.search(r"/reward-link/([^/?#]+)", parts_cible.path, re.IGNORECASE)
     if match_reward:
         return f"reward-link:{match_reward.group(1).lower()}"
 
+    parts = urlsplit(url_propre)
+    path = parts.path.rstrip("/")
     query_filtree = sorted(
         (k.lower(), v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
         if k.lower() not in PARAMS_TRACKING and not k.lower().startswith("adjust_")
@@ -170,6 +172,7 @@ def enregistrer_lien(source, href, date_str, heure_str, recompense, scraper_clie
 
     cle = normaliser_url(href, scraper_client)
     if cle in liens_visites_session:
+        print(f"[Doublon ignoré] {source} | {recompense} | {href} -> {cle}")
         return
     liens_visites_session.add(cle)
 
@@ -477,3 +480,4 @@ if nouveaux_liens_detectes > 0:
 
     except Exception as e:
         print(f"[Firebase] [Erreur] Impossible d'écrire ou d'envoyer l'alerte push direct : {e}")
+
