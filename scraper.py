@@ -177,12 +177,22 @@ def enregistrer_lien(source, href, date_str, heure_str, recompense, scraper_clie
         ancien = anciens_liens[cle]
         date_origine = ancien.get("date", date_str)
         date_premier_scraping_str = ancien.get("date_scraping", date_now_str)
+
+        try:
+            dt_ancien = datetime.strptime(date_premier_scraping_str, "%d/%m/%Y @ %H:%M")
+            dt_vue = datetime.strptime(date_str, "%d/%m/%Y")
+            if dt_ancien < limite_conservation and dt_vue >= limite_conservation:
+                date_origine = date_str
+                date_premier_scraping_str = f"{date_str} @ {heure_str}"
+        except Exception:
+            pass
+
         badge_actuel = calculer_badge(date_origine, date_premier_scraping_str)
 
         json_data.append({
             "source": ancien.get("source", source),
             "date_scraping": date_premier_scraping_str,
-            "date_scraping1": ancien.get("date_scraping1", f"{date_origine} @ {heure_str}"),
+            "date_scraping1": date_premier_scraping_str,
             "date": date_origine,
             "heure": ancien.get("heure", heure_str),
             "recompense": ancien.get("recompense", recompense),
