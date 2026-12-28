@@ -220,6 +220,7 @@ db = firestore.client()
 scraper = cloudscraper.create_scraper(browser={"browser": "chrome", "platform": "windows", "mobile": False})
 
 # --- 2. CHARGEMENT & NETTOYAGE DE L'HISTORIQUE ---
+
 anciens_liens = {}
 if os.path.exists(filename):
     try:
@@ -231,14 +232,10 @@ if os.path.exists(filename):
                         cle = normaliser_url(item["lienurl"], scraper)
                         if cle in anciens_liens:
                             continue
-                        try:
-                            date_objet = datetime.strptime(item.get("date", ""), "%d/%m/%Y")
-                            if date_objet >= limite_conservation:
-                                anciens_liens[cle] = item
-                        except Exception:
-                            anciens_liens[cle] = item
+                        anciens_liens[cle] = item
     except Exception as e:
         print(f"[Attention] Impossible de lire l'historique JSON : {e}")
+
 
 json_data = []
 liens_visites_session = set()
