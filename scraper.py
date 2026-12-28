@@ -164,7 +164,7 @@ def extraire_infos_pockettactics(texte):
 
 
 def enregistrer_lien(source, href, date_str, heure_str, recompense, scraper_client):
-    """Déduplique et ajoute un lien à json_data."""
+    """Déduplique et ajoute un lien à json_data sans rajeunir un lien déjà connu."""
     global nouveaux_liens_detectes
 
     cle = normaliser_url(href, scraper_client)
@@ -174,14 +174,15 @@ def enregistrer_lien(source, href, date_str, heure_str, recompense, scraper_clie
 
     if cle in anciens_liens:
         ancien = anciens_liens[cle]
+        date_origine = ancien.get("date", date_str)
         date_premier_scraping_str = ancien.get("date_scraping", date_now_str)
-        badge_actuel = calculer_badge(date_str, date_premier_scraping_str)
+        badge_actuel = calculer_badge(date_origine, date_premier_scraping_str)
 
         json_data.append({
             "source": ancien.get("source", source),
             "date_scraping": date_premier_scraping_str,
-            "date_scraping1": ancien.get("date_scraping1", f"{date_str} @ {heure_str}"),
-            "date": date_str,
+            "date_scraping1": ancien.get("date_scraping1", f"{date_origine} @ {heure_str}"),
+            "date": date_origine,
             "heure": ancien.get("heure", heure_str),
             "recompense": ancien.get("recompense", recompense),
             "lienurl": href,
@@ -220,7 +221,6 @@ db = firestore.client()
 scraper = cloudscraper.create_scraper(browser={"browser": "chrome", "platform": "windows", "mobile": False})
 
 # --- 2. CHARGEMENT & NETTOYAGE DE L'HISTORIQUE ---
-
 anciens_liens = {}
 if os.path.exists(filename):
     try:
@@ -235,7 +235,6 @@ if os.path.exists(filename):
                         anciens_liens[cle] = item
     except Exception as e:
         print(f"[Attention] Impossible de lire l'historique JSON : {e}")
-
 
 json_data = []
 liens_visites_session = set()
@@ -287,11 +286,9 @@ if status_code == 200:
 else:
     print(f"[Erreur] Échec de la communication réseau avec Mosttechs (Code {status_code}).")
 
-
 # =====================================================================
 # --- 3B. SCRAPING DE POCKET TACTICS (MONOPOLY GO) ---
 # =====================================================================
-url_pockettactics = "https://www.pockettactics.com/free-monopoly-go-dice"
 nb_pt_ajoutes = 0
 
 try:
@@ -311,7 +308,6 @@ if status_code == 200:
         text = re.sub(r"\s+", " ", element.get_text(" ", strip=True))
         text_clean = text.lower().strip(" :.-")
 
-        # Arrêt uniquement sur le vrai titre "Expired links:" (pas la phrase d'intro)
         if element.name != "li" and text_clean.startswith("expired links") and len(text_clean) < 25:
             break
 
@@ -345,7 +341,6 @@ if status_code == 200:
     print(f"[Pocket Tactics] {nb_pt_ajoutes} lien(s) actif(s) repéré(s).")
 else:
     print(f"[Erreur] Échec de la communication réseau avec Pocket Tactics (Code {status_code}).")
-
 
 # =====================================================================
 # --- 3C. SCRAPING DE GAMEWAVE ---
@@ -403,7 +398,6 @@ if status_code == 200:
 else:
     print(f"[Erreur] Échec de la communication réseau avec Gamewave (Code {status_code}).")
 
-
 # =====================================================================
 # --- 4. TRAITEMENT FINAL & ENREGISTREMENT ---
 # =====================================================================
@@ -412,10 +406,17 @@ if not json_data and anciens_liens:
 
 
 def extraire_cle_parution(item):
+    date_part = item.get("date", "")
+    heure_part = item.get("heure", "00:00")
     try:
-        return datetime.strptime(item.get("date", ""), "%d/%m/%Y").timestamp()
+        ts_parution = datetime.strptime(f"{date_part} {heure_part}", "%d/%m/%Y %H:%M").timestamp()
     except Exception:
-        return 0
+        ts_parution = 0
+    try:
+        ts_scraping = datetime.strptime(item.get("date_scraping", ""), "%d/%m/%Y @ %H:%M").timestamp()
+    except Exception:
+        ts_scraping = 0
+    return (ts_parution, ts_scraping)
 
 
 json_data.sort(key=extraire_cle_parution, reverse=True)
