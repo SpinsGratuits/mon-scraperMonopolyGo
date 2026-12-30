@@ -21,26 +21,6 @@
     },
     {
         "source": "mosttechs",
-        "date_scraping": "29/12/2026 @ 20:02",
-        "date_scraping1": "29/12/2026 @ 20:02",
-        "date": "29/12/2026",
-        "heure": "20:02",
-        "recompense": "25 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/Discord_29dec_39483948?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "29/12/2026 @ 16:02",
-        "date_scraping1": "29/12/2026 @ 16:02",
-        "date": "29/12/2026",
-        "heure": "16:02",
-        "recompense": "75 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/Discord_28Dec_2938239?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
         "date_scraping": "29/12/2026 @ 16:02",
         "date_scraping1": "29/12/2026 @ 16:02",
         "date": "29/12/2026",
@@ -57,36 +37,6 @@
         "heure": "20:35",
         "recompense": "67 free dice",
         "lienurl": "https://mply.io/1ix4SPNWXdI",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "27/12/2026 @ 20:24",
-        "date_scraping1": "27/12/2026 @ 20:24",
-        "date": "27/12/2026",
-        "heure": "20:24",
-        "recompense": "10m dice",
-        "lienurl": "https://mply.io/jPlSkZIedus",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "27/12/2026 @ 13:02",
-        "date_scraping1": "27/12/2026 @ 13:02",
-        "date": "27/12/2026",
-        "heure": "13:02",
-        "recompense": "75 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/SHC_2812?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "26/12/2026 @ 20:35",
-        "date_scraping1": "26/12/2026 @ 20:35",
-        "date": "26/12/2026",
-        "heure": "20:35",
-        "recompense": "50 dice",
-        "lienurl": "https://mply.io/Nx_axc1qGBs",
         "badge": ""
     }
 ]
