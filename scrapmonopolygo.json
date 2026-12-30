@@ -7,7 +7,7 @@
         "heure": "22:02",
         "recompense": "25 free dice",
         "lienurl": "https://mply.io/3wwkb1Go734",
-        "badge": "NEW"
+        "badge": ""
     },
     {
         "source": "pockettactics",
@@ -17,7 +17,7 @@
         "heure": "22:02",
         "recompense": "75 free dice",
         "lienurl": "https://mply.io/v88HHtjEYmk",
-        "badge": "NEW"
+        "badge": ""
     },
     {
         "source": "mosttechs",
@@ -27,7 +27,7 @@
         "heure": "20:02",
         "recompense": "25 dice",
         "lienurl": "https://2tdd.adj.st/reward-link/Discord_29dec_39483948?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": "NEW"
+        "badge": ""
     },
     {
         "source": "mosttechs",
@@ -87,26 +87,6 @@
         "heure": "20:35",
         "recompense": "50 dice",
         "lienurl": "https://mply.io/Nx_axc1qGBs",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "25/12/2026 @ 13:02",
-        "date_scraping1": "25/12/2026 @ 13:02",
-        "date": "25/12/2026",
-        "heure": "13:02",
-        "recompense": "150 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/SHC_2512?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "25/12/2026 @ 13:02",
-        "date_scraping1": "25/12/2026 @ 13:02",
-        "date": "25/12/2026",
-        "heure": "13:02",
-        "recompense": "25 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/Discord_dec24_3948394?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
         "badge": ""
     }
 ]
