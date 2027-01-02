@@ -1,15 +1,5 @@
 [
     {
-        "source": "mosttechs",
-        "date_scraping": "02/01/2027 @ 05:02",
-        "date_scraping1": "02/01/2027 @ 05:02",
-        "date": "02/01/2027",
-        "heure": "05:02",
-        "recompense": "25 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/Discord_1Jan_03493094?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": "NEW"
-    },
-    {
         "source": "gamewave",
         "date_scraping": "01/01/2027 @ 15:02",
         "date_scraping1": "01/01/2027 @ 15:02",
@@ -21,22 +11,12 @@
     },
     {
         "source": "mosttechs",
-        "date_scraping": "01/01/2027 @ 05:02",
-        "date_scraping1": "01/01/2027 @ 05:02",
-        "date": "01/01/2027",
-        "heure": "05:02",
-        "recompense": "25 dice",
-        "lienurl": "https://mply.io/OeNEfdqd9R0",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
         "date_scraping": "31/12/2026 @ 16:02",
         "date_scraping1": "31/12/2026 @ 16:02",
         "date": "31/12/2026",
         "heure": "16:02",
         "recompense": "Card pack",
-        "lienurl": "http://mply.io/qvkJsxBJ6ec",
+        "lienurl": "https://mply.io/qvkJsxBJ6ec",
         "badge": ""
     },
     {
@@ -187,26 +167,6 @@
         "heure": "22:02",
         "recompense": "75 free dice",
         "lienurl": "https://mply.io/v88HHtjEYmk",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "29/12/2026 @ 21:02",
-        "date_scraping1": "29/12/2026 @ 21:02",
-        "date": "29/12/2026",
-        "heure": "21:02",
-        "recompense": "25 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/Discord_29dec_39483948?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
-        "badge": ""
-    },
-    {
-        "source": "mosttechs",
-        "date_scraping": "29/12/2026 @ 21:02",
-        "date_scraping1": "29/12/2026 @ 21:02",
-        "date": "29/12/2026",
-        "heure": "21:02",
-        "recompense": "75 dice",
-        "lienurl": "https://2tdd.adj.st/reward-link/Discord_28Dec_2938239?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
         "badge": ""
     },
     {
