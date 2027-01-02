@@ -1,5 +1,15 @@
 [
     {
+        "source": "mosttechs",
+        "date_scraping": "02/01/2027 @ 05:02",
+        "date_scraping1": "02/01/2027 @ 05:02",
+        "date": "02/01/2027",
+        "heure": "05:02",
+        "recompense": "25 dice",
+        "lienurl": "https://2tdd.adj.st/reward-link/Discord_1Jan_03493094?adjust_t=i2f8o2i_4btbvwg&adjust_deeplink_js=1",
+        "badge": "NEW"
+    },
+    {
         "source": "gamewave",
         "date_scraping": "01/01/2027 @ 15:02",
         "date_scraping1": "01/01/2027 @ 15:02",
@@ -7,6 +17,16 @@
         "heure": "00:00",
         "recompense": "25 Dés gratuits",
         "lienurl": "https://mply.io/7N1AqfBGyWg",
+        "badge": ""
+    },
+    {
+        "source": "mosttechs",
+        "date_scraping": "01/01/2027 @ 05:02",
+        "date_scraping1": "01/01/2027 @ 05:02",
+        "date": "01/01/2027",
+        "heure": "05:02",
+        "recompense": "25 dice",
+        "lienurl": "https://mply.io/OeNEfdqd9R0",
         "badge": ""
     },
     {
